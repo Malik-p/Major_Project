@@ -25,16 +25,16 @@ DevIntel connects every requirement to its implementation evidence inside a sing
 
 ### Live Change-Impact Demo
 
-![DevIntel REQ-006 Change-Impact Demo](docs/images/demo-req-006-impact.gif)
+![DevIntel REQ-006 Change-Impact Demo](assets/demo-req-006-impact.gif)
 <!-- Placeholder: Record a 15-25 second GIF showing REQ-006 edit -> Save changes -> Analyze Change Impact -> Health score drop -->
 
 ### Interface Screenshots
 
 | View | Preview |
 |---|---|
-| **Dashboard** | ![DevIntel Dashboard](docs/images/dashboard.png) |
-| **Traceability Visualizer** | ![DevIntel Traceability Visualizer](docs/images/traceability-visualizer.png) |
-| **Change-Impact Report** | ![DevIntel Change-Impact Report](docs/images/change-impact-report.png) |
+| **Dashboard** | ![DevIntel Dashboard](assets/dashboard.png) |
+| **Requirements Page** | ![DevIntel Requirements](assets/requirement.png) |
+| **Change-Impact Report** | ![DevIntel Change-Impact Report](assets/change-impact-report.png) |
 
 <!-- Placeholder: Place screenshot files in docs/images/ or update the relative paths above -->
 
