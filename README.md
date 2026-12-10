@@ -243,7 +243,7 @@ $$
 2. Set up Node.js 22 via `actions/setup-node@v4` with npm caching.
 3. Install dependencies with `npm ci`.
 4. Validate server syntax by running `node --check` on every `.js` file under `server/`.
-5. Run the automated test suite with `npm test`.
+5. Run the automated test suite with `npm test`, including the integration test against a MongoDB 7 service container.
 6. Build the frontend bundle with `npm run build`.
 
 The workflow uses a read-only `GITHUB_TOKEN` and cancels superseded runs on the same branch.
@@ -254,7 +254,7 @@ The workflow uses a read-only `GITHUB_TOKEN` and cancels superseded runs on the 
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner (no extra dependencies) and need neither MongoDB nor an AI key:
+Tests use Node's built-in `node:test` runner (no extra dependencies). Only the integration test needs MongoDB; none need an AI key:
 
 | File | Covers |
 |---|---|
@@ -263,6 +263,9 @@ Tests use Node's built-in `node:test` runner (no extra dependencies) and need ne
 | `test/health.test.js` | Health score formula, grade boundaries, risk ordering, coverage metrics |
 | `test/review.test.js` | Requirement mismatch findings, security heuristics, AI JSON parsing |
 | `test/api.test.js` | HTTP smoke tests: health endpoint, security headers, auth guard, input validation |
+| `test/integration.test.js` | End-to-end against MongoDB: edit REQ-006 → version history → impact report → revalidation → health score |
+
+The integration test uses `MONGODB_TEST_URI` (default `mongodb://127.0.0.1:27017/devintel_test`), drops that database before and after the run, refuses any database whose name does not contain `test`, and is skipped when MongoDB is not reachable. CI runs it against a MongoDB 7 service container.
 
 ## Project Structure
 
