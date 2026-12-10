@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevIntel problem and solution architecture</title>
+<meta name="claude:search" content="A side-by-side architecture diagram for a software engineering project. The existing system on the left shows where the loopholes are; the proposed traceability and change-impact system on the right shows how each one is fixed. Reads like a report figure.">
+<style>
+/* VOICE plain report figure; IDEA a printed thesis figure; PICTURE existing vs proposed side by side; COLOUR white paper, red for loopholes, ultramarine and green for fixes; TYPE Segoe/Inter; LAYOUT title, figure card, caption */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0d0e18);--ink:light-dark(#14110f,#e8e9f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+figure{margin:0;background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px #0002}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:#555b66;font-size:14px;padding:10px 6px 2px}
+</style></head><body><main class="band">
+<h1>Existing system vs proposed system (DevIntel)</h1>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 720" role="img" aria-label="Side by side: in the existing system a changed requirement is not linked to its tasks, code, tests or reviews, so developers search by hand, miss things and bugs are found late. In the proposed DevIntel system a traceability graph links everything, impact analysis lists what is affected automatically, the team fixes it and revalidates, closing the loop." font-family="Segoe UI, Inter, Arial, sans-serif" fill="#1b1f2a">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2bd8"/></marker>
+  </defs>
+  <rect width="1420" height="720" fill="#ffffff"/>
+
+  <!-- ================= LEFT: EXISTING ================= -->
+  <rect x="30" y="15" width="650" height="690" rx="14" fill="#fbf1f0"/>
+  <text x="355" y="50" font-size="22" font-weight="700" text-anchor="middle" fill="#c62f28">Existing system</text>
+
+  <g text-anchor="middle">
+    <rect x="165" y="80" width="380" height="60" rx="8" fill="#fff" stroke="#9ca3af"/>
+    <text x="355" y="105" font-size="16" font-weight="700">Requirement is changed</text>
+    <text x="355" y="126" font-size="13">e.g. upload limit 5 MB → 2 MB (in Jira / document)</text>
+  </g>
+
+  <!-- broken links -->
+  <g stroke="#c62f28" stroke-width="2" stroke-dasharray="4 4"><line x1="355" y1="140" x2="355" y2="158"/><line x1="127" y1="222" x2="127" y2="240"/><line x1="279" y1="222" x2="279" y2="240"/><line x1="431" y1="222" x2="431" y2="240"/><line x1="583" y1="222" x2="583" y2="240"/></g>
+  <rect x="85" y="164" width="540" height="44" rx="22" fill="#c62f28"/>
+  <text x="355" y="192" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">LOOPHOLE 1: requirement is not linked to anything</text>
+
+  <g text-anchor="middle">
+    <rect x="60" y="240" width="135" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/><text x="127" y="266" font-size="15" font-weight="700">Tasks</text><text x="127" y="285" font-size="12.5" fill="#6b7280">Kanban</text>
+    <rect x="212" y="240" width="135" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/><text x="279" y="266" font-size="15" font-weight="700">Code</text><text x="279" y="285" font-size="12.5" fill="#6b7280">GitHub</text>
+    <rect x="363" y="240" width="135" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/><text x="431" y="266" font-size="15" font-weight="700">Tests</text><text x="431" y="285" font-size="12.5" fill="#6b7280">CI pipeline</text>
+    <rect x="515" y="240" width="135" height="60" rx="8" fill="#f3f4f6" stroke="#9ca3af"/><text x="583" y="266" font-size="15" font-weight="700">Reviews</text><text x="583" y="285" font-size="12.5" fill="#6b7280">findings</text>
+  </g>
+  <text x="355" y="322" font-size="12" fill="#6b7280" text-anchor="middle">separate tools, no connection</text>
+
+  <g stroke="#6b7280" stroke-width="2" marker-end="url(#ag)"><line x1="355" y1="328" x2="355" y2="350"/><line x1="355" y1="425" x2="355" y2="451"/><line x1="355" y1="525" x2="355" y2="551"/></g>
+
+  <g text-anchor="middle">
+    <rect x="110" y="354" width="490" height="70" rx="8" fill="#fff" stroke="#c62f28" stroke-width="2"/>
+    <text x="355" y="384" font-size="16" font-weight="700">Developer searches every tool by hand</text>
+    <text x="355" y="406" font-size="13">reads code, asks teammates, guesses</text>
+    <rect x="96" y="344" width="118" height="22" rx="11" fill="#c62f28"/><text x="155" y="360" font-size="12" font-weight="700" fill="#fff">LOOPHOLE 2</text>
+
+    <rect x="110" y="455" width="490" height="70" rx="8" fill="#fff" stroke="#c62f28" stroke-width="2"/>
+    <text x="355" y="485" font-size="16" font-weight="700">Some files and tests are missed</text>
+    <text x="355" y="507" font-size="13">no one knows what was not updated</text>
+    <rect x="96" y="445" width="118" height="22" rx="11" fill="#c62f28"/><text x="155" y="461" font-size="12" font-weight="700" fill="#fff">LOOPHOLE 3</text>
+
+    <rect x="110" y="555" width="490" height="70" rx="8" fill="#c62f28"/>
+    <text x="355" y="585" font-size="16" font-weight="700" fill="#fff">Bug found late</text>
+    <text x="355" y="607" font-size="13" fill="#fff">in testing or in production</text>
+  </g>
+  <text x="355" y="675" font-size="15" font-weight="700" text-anchor="middle" fill="#c62f28">Result: slow, manual, error-prone</text>
+
+  <!-- ================= RIGHT: PROPOSED ================= -->
+  <rect x="720" y="15" width="670" height="690" rx="14" fill="#eef0ff"/>
+  <text x="1045" y="50" font-size="22" font-weight="700" text-anchor="middle" fill="#1d2bd8">Proposed system (DevIntel)</text>
+
+  <g text-anchor="middle">
+    <rect x="855" y="80" width="380" height="60" rx="8" fill="#fff" stroke="#9ca3af"/>
+    <text x="1045" y="105" font-size="16" font-weight="700">Requirement is changed</text>
+    <text x="1045" y="126" font-size="13">e.g. upload limit 5 MB → 2 MB (in DevIntel)</text>
+  </g>
+
+  <!-- solid links -->
+  <g stroke="#1d2bd8" stroke-width="2"><line x1="1045" y1="140" x2="1045" y2="164"/><line x1="817" y1="208" x2="817" y2="240"/><line x1="969" y1="208" x2="969" y2="240"/><line x1="1121" y1="208" x2="1121" y2="240"/><line x1="1273" y1="208" x2="1273" y2="240"/></g>
+  <rect x="775" y="164" width="540" height="44" rx="8" fill="#1d2bd8"/>
+  <text x="1045" y="192" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Traceability graph: links the requirement to everything</text>
+  <rect x="761" y="154" width="64" height="22" rx="11" fill="#15803d"/><text x="793" y="170" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">FIX 1</text>
+
+  <g text-anchor="middle">
+    <rect x="750" y="240" width="135" height="60" rx="8" fill="#fff" stroke="#1d2bd8"/><text x="817" y="266" font-size="15" font-weight="700">Tasks</text><text x="817" y="285" font-size="12.5" fill="#6b7280">TASK-022</text>
+    <rect x="902" y="240" width="135" height="60" rx="8" fill="#fff" stroke="#1d2bd8"/><text x="969" y="266" font-size="15" font-weight="700">Code</text><text x="969" y="285" font-size="12.5" fill="#6b7280">fileValidation.js</text>
+    <rect x="1053" y="240" width="135" height="60" rx="8" fill="#fff" stroke="#1d2bd8"/><text x="1121" y="266" font-size="15" font-weight="700">Tests</text><text x="1121" y="285" font-size="12.5" fill="#6b7280">upload.test.js</text>
+    <rect x="1205" y="240" width="135" height="60" rx="8" fill="#fff" stroke="#1d2bd8"/><text x="1273" y="266" font-size="15" font-weight="700">Reviews</text><text x="1273" y="285" font-size="12.5" fill="#6b7280">FIND-006</text>
+  </g>
+  <text x="1045" y="322" font-size="12" fill="#1d2bd8" text-anchor="middle">all connected in one place</text>
+
+  <g stroke="#1d2bd8" stroke-width="2" marker-end="url(#ab)"><line x1="1045" y1="328" x2="1045" y2="350"/><line x1="1045" y1="425" x2="1045" y2="451"/><line x1="1045" y1="525" x2="1045" y2="551"/></g>
+
+  <g text-anchor="middle">
+    <rect x="800" y="354" width="490" height="70" rx="8" fill="#fff" stroke="#1d2bd8" stroke-width="2"/>
+    <text x="1045" y="384" font-size="16" font-weight="700">Automatic change-impact analysis</text>
+    <text x="1045" y="406" font-size="13">lists exactly which tasks, files and tests are affected</text>
+    <rect x="786" y="344" width="64" height="22" rx="11" fill="#15803d"/><text x="818" y="360" font-size="12" font-weight="700" fill="#fff">FIX 2</text>
+
+    <rect x="800" y="455" width="490" height="70" rx="8" fill="#fff" stroke="#1d2bd8" stroke-width="2"/>
+    <text x="1045" y="485" font-size="16" font-weight="700">Team fixes only the flagged items</text>
+    <text x="1045" y="507" font-size="13">each with proof: file, line and reason</text>
+    <rect x="786" y="445" width="64" height="22" rx="11" fill="#15803d"/><text x="818" y="461" font-size="12" font-weight="700" fill="#fff">FIX 3</text>
+
+    <rect x="800" y="555" width="490" height="70" rx="8" fill="#15803d"/>
+    <text x="1045" y="585" font-size="16" font-weight="700" fill="#fff">Requirement re-checked → VERIFIED</text>
+    <text x="1045" y="607" font-size="13" fill="#fff">project health score updated</text>
+  </g>
+
+  <!-- closed loop -->
+  <path d="M1290,590 H1356 V110 H1240" fill="none" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ab)"/>
+  <text x="1374" y="420" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle" transform="rotate(-90 1374 420)">loop closed: ready for next change</text>
+  <text x="1045" y="675" font-size="15" font-weight="700" text-anchor="middle" fill="#1d2bd8">Result: fast, automatic, traceable</text>
+</svg>
+<figcaption>Figure 1. Left: in the existing system a changed requirement is not linked to its tasks, code, tests or reviews, so the impact is found by hand and bugs appear late. Right: DevIntel links everything, finds the impact automatically, and closes the loop once the requirement is re-checked.</figcaption>
+</figure>
+</main></body></html>
