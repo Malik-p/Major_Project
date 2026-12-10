@@ -1,0 +1,27 @@
+# Render Blueprint: one Node web service serving both the API and the built React app.
+# Render → New → Blueprint → select this repository. You will be asked for MONGODB_URI.
+services:
+  - type: web
+    name: devintel
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string, entered in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_MODE
+        value: "true" # seeds the demo workspace and enables one-click demo login
+      - key: GITHUB_TOKEN
+        sync: false # optional: live GitHub sync
+      - key: AI_API_KEY
+        sync: false # optional: AI suggestions
