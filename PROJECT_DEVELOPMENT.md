@@ -3,13 +3,9 @@
 ## Team
 
 | Member | Responsibility |
-
 |---|---|
-
 | Sahil Malik | Backend, database, APIs, impact analysis, health engine, GitHub/AI integration |
-
 | Sanrachana | Application shell, dashboard, requirements, traceability visualization |
-
 | Vedant Chitlangia | Impact UI, task board, health UI, code review, assistant, styling |
 
 ## Development Phases
