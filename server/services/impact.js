@@ -64,9 +64,8 @@ export function inspectSource(content) {
     const line = index + 1;
     const bytes = new Set();
     for (const m of text.matchAll(/(\d+(?:\.\d+)?)\s*\*\s*1024\s*\*\s*1024/g)) bytes.add(Math.round(Number(m[1]) * UNIT_BYTES.mb));
-    for (const m of text.matchAll(/(\d+(?:\.\d+)?)\s*\*\s*1024(?!\s*\*)/g)) {
-      if (!/\*\s*1024\s*\*\s*1024/.test(text.slice(m.index))) bytes.add(Math.round(Number(m[1]) * UNIT_BYTES.kb));
-    }
+    // N * 1024 (KB). The lookbehind skips the trailing "1024 * 1024" of an MB expression.
+    for (const m of text.matchAll(/(?<![\d.]\s*\*\s*)\b(\d+(?:\.\d+)?)\s*\*\s*1024(?!\s*\*)/g)) bytes.add(Math.round(Number(m[1]) * UNIT_BYTES.kb));
     for (const m of text.matchAll(/(\d+(?:\.\d+)?)\s*(MB|KB)\b/gi)) bytes.add(Math.round(Number(m[1]) * UNIT_BYTES[m[2].toLowerCase()]));
     for (const value of bytes) sizeRefs.push({ line, text: text.trim(), bytes: value });
     const formats = unique([...text.matchAll(/image\/(jpe?g|png|webp|gif|svg\+?x?m?l?|heic|avif|bmp)/gi)]
