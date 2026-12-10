@@ -233,7 +233,26 @@ $$
 2. Set up Node.js 22 via `actions/setup-node@v4` with npm caching.
 3. Install dependencies with `npm ci`.
 4. Validate server syntax by running `node --check` on every `.js` file under `server/`.
-5. Build the frontend bundle with `npm run build`.
+5. Run the automated test suite with `npm test`.
+6. Build the frontend bundle with `npm run build`.
+
+The workflow uses a read-only `GITHUB_TOKEN` and cancels superseded runs on the same branch.
+
+### Automated Tests
+
+```bash
+npm test
+```
+
+Tests use Node's built-in `node:test` runner (no extra dependencies) and need neither MongoDB nor an AI key:
+
+| File | Covers |
+|---|---|
+| `test/impact.test.js` | Constraint extraction and change detection (size, formats, numeric limits, criteria) |
+| `test/inspect-source.test.js` | Line-level detection of size limits in source code |
+| `test/health.test.js` | Health score formula, grade boundaries, risk ordering, coverage metrics |
+| `test/review.test.js` | Requirement mismatch findings, security heuristics, AI JSON parsing |
+| `test/api.test.js` | HTTP smoke tests: health endpoint, security headers, auth guard, input validation |
 
 ## Project Structure
 
@@ -360,7 +379,7 @@ All routes under `/api/v1` require `Authorization: Bearer <token>` except `/auth
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the templates under `.github/ISSUE_TEMPLATE/` for bug reports and feature requests, and complete `.github/pull_request_template.md` when submitting code. All pull requests targeting `main` must pass the server syntax check and Vite build in `.github/workflows/ci.yml`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the templates under `.github/ISSUE_TEMPLATE/` for bug reports and feature requests, and complete `.github/pull_request_template.md` when submitting code. All pull requests targeting `main` must pass the server syntax check, `npm test` and the Vite build in `.github/workflows/ci.yml`.
 
 ## License
 
