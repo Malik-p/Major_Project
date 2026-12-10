@@ -1,0 +1,23 @@
+# Troubleshooting Guide
+
+## MongoDB Connection Failure
+- Ensure the MongoDB service is running.
+- Verify MONGODB_URI in the .env file.
+
+## Backend Not Starting
+- Verify that Node.js 20 or newer is installed.
+- Run npm install to install dependencies.
+- Ensure port 4000 is available.
+
+## Frontend Not Loading
+- Start the application using npm run dev.
+- Open http://localhost:5173.
+- Verify backend availability at http://localhost:4000/api/health.
+
+## Demo Login Not Working
+- Ensure DEMO_MODE is enabled in the local environment.
+- Verify the database connection.
+
+## AI Features Unavailable
+- Verify AI_API_KEY configuration.
+- The deterministic project assistant remains available without an AI API key.
