@@ -23,11 +23,6 @@ DevIntel connects every requirement to its implementation evidence inside a sing
 
 ## Visual Proof
 
-<!--### Live Change-Impact Demo
-
-![DevIntel REQ-006 Change-Impact Demo](assets/demo-req-006-impact.gif)
--->
-
 ### Interface Screenshots
 
 | View | Preview |
