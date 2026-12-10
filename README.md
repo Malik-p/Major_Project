@@ -116,6 +116,16 @@ npm start
 
 Running `npm start` serves both the REST API and the compiled frontend bundle on `http://localhost:4000`.
 
+### Deploying to Render
+
+The repository includes a [`render.yaml`](render.yaml) blueprint that runs the API and the built frontend as one free web service.
+
+1. Create a free MongoDB Atlas cluster, add a database user, and allow network access from `0.0.0.0/0` (the free Render plan has no fixed outbound IP).
+2. In Render choose **New → Blueprint**, select this repository, and paste the Atlas connection string as `MONGODB_URI` when asked.
+3. Render builds with `npm ci --include=dev && npm run build`, starts with `npm start`, generates `JWT_SECRET`, and checks `/api/health`.
+
+With `DEMO_MODE=true` the demo workspace is seeded on first start, so the deployed app can be opened with the one-click demo login. On redeploy Render sends `SIGTERM`; the server finishes in-flight requests and closes MongoDB before exiting. Free services sleep when idle, so the first request after a pause takes about 30 seconds.
+
 ## Usage Examples
 
 ### Examiner Demonstration Walkthrough
@@ -297,6 +307,7 @@ Major_Project/
 | `JWT_SECRET` | Yes | None | Private random signing key of at least 24 characters. |
 | `CLIENT_URL` | No | `http://localhost:5173` | Allowed CORS origin for the frontend. |
 | `DEMO_MODE` | No | Enabled outside production | `true` or `false`. Auto-seeds ShopSphere and enables one-click demo login. |
+| `TRUST_PROXY` | No | Not set | Number of reverse-proxy hops in front of the API (`1` on Render). Makes the auth rate limit see real client IPs. |
 | `GITHUB_TOKEN` | No | Empty | GitHub personal access token for live REST API v3 sync. |
 | `AI_PROVIDER` | No | `openai` | Accepted values: `openai` (default) or `openai-compatible`. Case-insensitive; converted to lowercase internally. |
 | `AI_API_KEY` | No | Empty | API key for LLM-assisted analysis, code review, and assistant queries. |
