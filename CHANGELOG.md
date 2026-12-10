@@ -7,6 +7,8 @@ All notable changes to DevIntel are recorded here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- Server start-up: an occupied port is reported with a clear message and a clean exit
+  instead of an unhandled `EADDRINUSE` stack trace.
 - Impact engine: an `N * 1024 * 1024` expression no longer also produces a spurious
   1 MB size reference, which could flag unrelated lines as stale when a requirement
   changed away from 1 MB.
@@ -17,6 +19,11 @@ All notable changes to DevIntel are recorded here. The format follows
 - `server/app.js` with `createApp()`, so the API can be tested without MongoDB.
 - CI runs the test suite, with a read-only token and cancellation of superseded runs.
 - `.editorconfig`, `.nvmrc`, `engines` field and an issue-template chooser.
+- Graceful shutdown on `SIGINT`/`SIGTERM`: in-flight requests finish and MongoDB is closed.
+- `TRUST_PROXY` setting so the auth rate limit sees real client IPs behind a hosting proxy.
+- `render.yaml` blueprint and a Render deployment guide in the README.
+- End-to-end integration test of the change-impact workflow against MongoDB, run in CI
+  with a MongoDB 7 service container.
 
 ### Changed
 - Node.js 22 is now the documented minimum version.
