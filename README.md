@@ -33,8 +33,8 @@ DevIntel connects every requirement to its implementation evidence inside a sing
 | View | Preview |
 |---|---|
 | **Dashboard** | ![DevIntel Dashboard](assets/dashboard.png) |
-| **Requirements Page** | ![DevIntel Requirements](assets/requirement.png) |
-| **Change-Impact Report** | ![DevIntel Change-Impact Report](assets/change-impact-report.png) |
+| **Requirements Page** | ![DevIntel Requirements](assets/requirement.jpg) |
+| **Change-Impact Report** | ![DevIntel Change-Impact Report](assets/change-impact-report.jpg) |
 
 <!-- Placeholder: Place screenshot files in docs/images/ or update the relative paths above -->
 
