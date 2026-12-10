@@ -11,6 +11,7 @@ Closes #
 - [ ] Documentation
 - [ ] Tests
 - [ ] Refactor / tooling
+- [ ] CI
 
 ## How was this tested?
 
@@ -18,6 +19,7 @@ Closes #
 
 ## Checklist
 
+- [ ] `npm test` passes
 - [ ] `npm run build` succeeds
 - [ ] The demo workflow still works (dashboard → REQ-006 → edit → Analyze Change Impact)
 - [ ] No secrets, `.env` values or debug logging committed

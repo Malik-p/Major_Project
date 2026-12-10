@@ -31,7 +31,7 @@ MongoDB must be running locally (or set `MONGODB_URI` to an Atlas cluster). The 
    ```
 3. **Commit small, focused changes** (see the conventions below).
 4. **Push and open a pull request** into `main` using the PR template. Link the issue with `Closes #<number>`.
-5. **CI must pass** (install + production build).
+5. **CI must pass** (install, syntax check, `npm test`, production build).
 6. **The team lead reviews.** Address the comments, then the lead merges.
 7. **Delete the branch** after merging.
 
@@ -43,6 +43,8 @@ MongoDB must be running locally (or set `MONGODB_URI` to an Atlas cluster). The 
 | `fix/` | Bug fixes, e.g. `fix/task-board-filter` |
 | `docs/` | Documentation only |
 | `test/` | Adding or updating tests |
+| `refactor/` | Restructuring without behaviour change |
+| `ci/` | GitHub Actions workflows |
 | `chore/` | Tooling, dependencies, configuration |
 
 ## Commit messages
@@ -67,6 +69,7 @@ When a commit implements a DevIntel requirement or task, include its key (for ex
 
 ## Before opening a pull request
 
+- [ ] `npm test` passes (add or update tests for changed behaviour in `test/`)
 - [ ] `npm run build` succeeds
 - [ ] The demo workflow still works (dashboard → REQ-006 → edit → Analyze Change Impact)
 - [ ] No secrets or debug logging added
