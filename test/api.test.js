@@ -61,3 +61,13 @@ test('auth config and demo login respect DEMO_MODE=false', async () => {
   assert.deepEqual((await call('/api/v1/auth/config')).body, { demoMode: false });
   assert.equal((await call('/api/v1/auth/demo', { method: 'POST' })).status, 403);
 });
+
+test('TRUST_PROXY sets the number of trusted proxy hops', () => {
+  assert.equal(createApp().get('trust proxy'), false);
+  process.env.TRUST_PROXY = '1';
+  try {
+    assert.equal(createApp().get('trust proxy'), 1);
+  } finally {
+    delete process.env.TRUST_PROXY;
+  }
+});

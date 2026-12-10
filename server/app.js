@@ -16,6 +16,11 @@ import { errorHandler, notFound } from "./middleware/errors.js";
 export function createApp() {
   const app = express();
 
+  // Behind a hosting proxy (Render, Railway, Nginx) set TRUST_PROXY to the number of proxy
+  // hops so req.ip, and with it the auth rate limit, uses the real client address.
+  const proxyHops = Number(process.env.TRUST_PROXY);
+  if (Number.isInteger(proxyHops) && proxyHops > 0) app.set("trust proxy", proxyHops);
+
   app.use(helmet());
 
   app.use(
