@@ -23,10 +23,10 @@ DevIntel connects every requirement to its implementation evidence inside a sing
 
 ## Visual Proof
 
-### Live Change-Impact Demo
+<!--### Live Change-Impact Demo
 
 ![DevIntel REQ-006 Change-Impact Demo](assets/demo-req-006-impact.gif)
-<!-- Placeholder: Record a 15-25 second GIF showing REQ-006 edit -> Save changes -> Analyze Change Impact -> Health score drop -->
+-->
 
 ### Interface Screenshots
 
