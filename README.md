@@ -62,7 +62,7 @@ DevIntel connects every requirement to its implementation evidence inside a sing
 
 ### Prerequisites
 
-* **Node.js** 20 or newer (CI validates on Node.js 22)
+* **Node.js** 22 or newer (see `.nvmrc`; CI uses Node.js 22)
 * **npm**
 * **MongoDB** running locally (`mongodb://127.0.0.1:27017`) or a MongoDB Atlas URI
 

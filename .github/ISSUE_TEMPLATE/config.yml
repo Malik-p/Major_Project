@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup and usage help
+    url: https://github.com/Malik-p/Major_Project#quick-start
+    about: Check the Quick Start and Configuration sections of the README first.
