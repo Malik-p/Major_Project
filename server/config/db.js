@@ -6,6 +6,12 @@ export function getDatabaseStatus() {
   return { ...connectionState };
 }
 
+export async function disconnectDatabase() {
+  await mongoose.disconnect();
+  connectionState.mode = 'disconnected';
+  connectionState.host = null;
+}
+
 export async function connectDatabase() {
   const primaryUri = process.env.MONGODB_URI;
   const fallbackUri = process.env.MONGODB_FALLBACK_URI;
